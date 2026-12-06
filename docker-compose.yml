@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      MOCK_API_BASE_URL: ${MOCK_API_BASE_URL:-https://lab-10000-6-3036-svc50-27zuw5t5ra-lm.a.run.app}
+      MOCK_API_FALLBACK_URL: ${MOCK_API_FALLBACK_URL:-https://mock-apis.mhyc5y7etwse6.eu-central-1.cs.amazonlightsail.com}
+    volumes:
+      - agency-data:/app/data
+
+volumes:
+  agency-data:
